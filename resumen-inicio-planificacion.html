@@ -7,7 +7,7 @@
 <style>
 :root{--g:#086b3b;--g2:#0b8a50;--ink:#172b24;--muted:#62736b;--line:#dce9e0;--soft:#edf7ef;--blue:#eaf2ff;--gold:#fff7dc}
 *{box-sizing:border-box}body{margin:0;background:#f6faf7;color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-header{background:linear-gradient(120deg,#064e2b,#0b8050);color:white;padding:44px 20px}.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{background:#102e4b;color:white;padding:10px 20px}.wrap{max-width:1080px;margin:auto;padding:0 20px}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:800;opacity:.85}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.5rem 0 1rem}header p{max-width:800px;color:#e3f4e9;font-size:1.08rem}
 .tags{display:flex;gap:8px;flex-wrap:wrap}.tag{border:1px solid #ffffff55;border-radius:999px;padding:5px 12px;font-size:.82rem}
 main{padding:30px 0 60px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 32px #143c2610}.process{border-left:6px solid var(--g2)}.process.plan{border-color:#356cc4}.number{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--g2)}.plan .number{color:#356cc4}h2{margin:.25rem 0 .5rem}.lead{color:var(--muted)}.question{font-weight:750;font-size:1.1rem}.pill{display:inline-block;background:var(--soft);color:var(--g);padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.plan .pill{background:var(--blue);color:#2456a5}
@@ -16,26 +16,22 @@ h2.section{font-size:1.65rem;margin:40px 0 12px}.tabs{display:flex;gap:8px;flex-
 table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:var(--soft);color:var(--g)}.scroll{overflow-x:auto}.quiz{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}.q{padding:14px 0;border-bottom:1px solid var(--line)}.q p{font-weight:750;margin:0 0 8px}label.option{display:block;padding:6px 9px;border-radius:8px;cursor:pointer}label.option:hover{background:#f3f8f4}.feedback{margin-top:8px;padding:10px;background:#f1f7f2;border-radius:9px}.good{color:#08783e;font-weight:800}.bad{color:#a33b2c;font-weight:800}footer{background:#102a1e;color:#dcece2;padding:26px 20px}small{color:var(--muted)}
 @media(max-width:720px){.grid,.outputs{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}header{padding-top:34px}}
 
-.institution{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:0 0 22px;margin-bottom:25px;border-bottom:1px solid #ffffff55}
-.institution-logo{width:min(340px,58%);height:auto;max-height:90px;object-fit:contain;object-position:left center;background:#fff;padding:9px 13px;border-radius:10px}
-.program-mark{display:flex;align-items:center;gap:12px;color:#fff;text-align:right}
-.program-seal{width:72px;height:72px;border:2px solid #d6efdd;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 4px #ffffff25}
-.program-seal span{font-size:1.45rem;font-weight:900;letter-spacing:-.08em}
-.program-copy strong{display:block;font-size:.88rem;line-height:1.25}
-.program-copy small{display:block;color:#dcefe3;font-size:.72rem}
-.institution-name{font-weight:800;letter-spacing:.02em}
-@media(max-width:600px){.institution{align-items:flex-start}.institution-logo{width:58%;padding:7px}.program-mark{gap:7px}.program-seal{width:54px;height:54px}.program-seal span{font-size:1.1rem}.program-copy strong{font-size:.7rem}.program-copy small{font-size:.62rem}}
+.banner{max-width:1080px;margin:auto;min-height:76px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:12px}
+.banner-mark{width:44px;height:44px;border-radius:9px;background:#fff;display:grid;place-items:center}
+.banner-mark svg{width:34px;height:34px}
+.banner-copy{min-width:0;line-height:1.25}
+.banner-copy .uni{font-weight:900;font-size:1.02rem;letter-spacing:.015em}
+.banner-copy .program{font-size:.86rem;font-weight:750;margin-top:8px}
+.banner-copy .topic{font-size:.86rem;font-weight:900;color:#ffc247;margin-top:8px;text-transform:uppercase}
+@media(max-width:560px){.banner{grid-template-columns:38px 1fr 38px;gap:8px}.banner-mark{width:36px;height:36px}.banner-mark svg{width:29px;height:29px}.banner-copy .uni{font-size:.82rem}.banner-copy .program,.banner-copy .topic{font-size:.69rem;margin-top:5px}}.program-mark{gap:7px}.program-seal{width:54px;height:54px}.program-seal span{font-size:1.1rem}.program-copy strong{font-size:.7rem}.program-copy small{font-size:.62rem}}
 
 </style></head>
 <body>
-<header><div class="wrap"><div class="institution" aria-label="Identificación institucional">
- <img class="institution-logo" src="https://upload.wikimedia.org/wikipedia/commons/f/fb/LOGO_UNICESAR_2024.png" alt="Logotipo de la Universidad Popular del Cesar">
- <div class="program-mark" aria-label="Departamento de Ingeniería de Sistemas">
-  <div class="program-copy"><strong>DEPARTAMENTO DE<br>INGENIERÍA DE SISTEMAS</strong><small>Universidad Popular del Cesar</small></div>
-  <div class="program-seal" aria-hidden="true"><span>IS</span></div>
- </div>
-</div>
-<div class="eyebrow institution-name">Universidad Popular del Cesar · Departamento de Ingeniería de Sistemas</div><div class="eyebrow">Especialización en Ingeniería de Software</div><h1>Del propósito empresarial al plan de ejecución</h1><p>Resumen ejecutivo interactivo de los dos primeros grupos de procesos: <strong>Inicio – Autorizar</strong> y <strong>Planificación – Preparar</strong>, aplicados a proyectos de ingeniería de software.</p><div class="tags"><span class="tag">Enfoque PMI</span><span class="tag">Contexto comercial y empresarial</span><span class="tag">Recurso académico interactivo</span></div></div></header>
+<header><div class="banner" aria-label="Matriz institucional">
+ <div class="banner-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#168447" d="M24 3 44 14v20L24 45 4 34V14z"/><path fill="#d9f1df" d="M13 16h9v16h-9zM26 12h9v20h-9z"/><path fill="#fff" d="m13 16 9-5v10l-9 5zM26 12l9-5v10l-9 5z"/></svg></div>
+ <div class="banner-copy"><div class="uni">UNIVERSIDAD POPULAR DEL CESAR</div><div class="program">Ingeniería de Sistemas · Gestión de proyectos</div><div class="topic">TEMA: RESUMEN EJECUTIVO DE REPASO DE INICIO Y PLANIFICACIÓN</div></div>
+ <div class="banner-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#168447" stroke-width="5"/><circle cx="24" cy="24" r="11" fill="none" stroke="#168447" stroke-width="3"/><path fill="#168447" d="M22 2h4v8h-4zM22 38h4v8h-4zM2 22h8v4H2zM38 22h8v4h-8zM8 7l6 6-3 3-6-6zM37 32l6 6-3 3-6-6zM35 13l6-6 3 3-6 6zM7 37l6-6 3 3-6 6z"/><path fill="#168447" d="m24 15 3 7 7 2-7 3-3 7-3-7-7-3 7-2z"/></svg></div>
+</div></header>
 <main class="wrap">
 <section class="grid"><article class="card process"><div class="number">01 · INICIO</div><h2>Autorizar</h2><p class="lead">Definir la necesidad, justificar la inversión y obtener autorización formal.</p><p class="question">¿Por qué debemos desarrollar este proyecto?</p><span class="pill">Resultado: proyecto autorizado</span></article><article class="card process plan"><div class="number">02 · PLANIFICACIÓN</div><h2>Preparar</h2><p class="lead">Determinar qué se hará, cómo, cuándo, con quiénes y con qué presupuesto.</p><p class="question">¿Cómo vamos a desarrollar el proyecto?</p><span class="pill">Resultado: proyecto planificado</span></article></section>
 <h2 class="section">1. Explora cada grupo de procesos</h2><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" aria-controls="inicio" id="ti">1. Inicio – Autorizar</button><button class="tab" role="tab" aria-selected="false" aria-controls="plan" id="tp">2. Planificación – Preparar</button></div>
