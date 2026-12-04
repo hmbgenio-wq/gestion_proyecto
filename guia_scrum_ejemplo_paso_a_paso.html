@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía aplicada: de un caso empresarial a un proyecto gestionado con Scrum</title>
+<style>
+:root{--navy:#12345a;--blue:#1769aa;--gold:#e7a928;--ink:#1c2733;--muted:#5b6877;--bg:#f3f6fa;--line:#d9e1ea;--card:#fff;--green:#16734b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#102e50,#1b6095);color:white;padding:48px max(22px,calc((100% - 1080px)/2))}
+header .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:700;color:#d8eaff}
+header h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;max-width:850px;margin:.7rem 0}
+header p{max-width:780px;color:#e7f1fb;font-size:1.08rem}
+main{max-width:1080px;margin:28px auto;padding:0 18px 60px}.intro,.step,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 5px 18px #17365d0b}
+h2{color:var(--navy);margin-top:0}h3{color:#174d79;margin-bottom:.4rem}.stepnum{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e7f1fb;color:var(--blue);font-weight:800;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{background:#f7f9fc;border:1px solid var(--line);padding:15px;border-radius:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#edf3f9;color:var(--navy)}
+.callout{border-left:4px solid var(--gold);background:#fff8e8;padding:13px 16px;border-radius:8px;margin:14px 0}
+.note{color:var(--muted);font-size:.94rem}.tag{display:inline-block;border-radius:99px;background:#eaf4ef;color:var(--green);padding:3px 10px;font-size:.8rem;font-weight:700}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.col{background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:100px}.col b{display:block;color:var(--navy);margin-bottom:8px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #bac7d5;border-radius:8px;font:inherit;background:white}textarea{min-height:75px;resize:vertical}label{display:block;font-weight:650;margin:12px 0 5px}
+button{border:0;background:var(--blue);color:white;padding:10px 16px;border-radius:9px;font-weight:700;cursor:pointer}button.secondary{background:#e7edf4;color:var(--navy)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:650px){.board{grid-template-columns:1fr 1fr}header{padding:35px 22px}table{display:block;overflow-x:auto}}
+@media print{body{background:white}.actions{display:none}.intro,.step,.panel{box-shadow:none;break-inside:avoid}header{background:#12345a!important;print-color-adjust:exact}}
+</style></head>
+<body>
+<header><div class="eyebrow">Gestión de proyectos de software · Guía de trabajo</div>
+<h1>De un caso empresarial a un proyecto gestionado con Scrum</h1>
+<p>Ejemplo desarrollado paso a paso con una distribuidora y plantillas para que cada equipo adapte el proceso a un caso propio.</p></header>
+<main>
+<section class="intro"><h2>Propósito y ruta de trabajo</h2>
+<p>Esta guía muestra cómo transformar una situación empresarial en un producto gestionado con Scrum. El ejemplo de la distribuidora es una referencia, no una solución que deba copiarse en todos los proyectos.</p>
+<div class="grid"><div class="tile"><b>1. Comprender</b><br>Problema, organización, usuarios y restricciones.</div><div class="tile"><b>2. Definir</b><br>Visión, Product Goal, necesidades e historias.</div><div class="tile"><b>3. Planificar</b><br>Product Backlog, refinamiento y Sprint Planning.</div><div class="tile"><b>4. Inspeccionar y adaptar</b><br>Daily Scrum, incremento, Review y Retrospective.</div></div>
+<div class="callout"><b>Trazabilidad:</b> problema → objetivo del producto → necesidades → historias → Sprint Goal → incremento → retroalimentación → mejora.</div>
+<div class="actions"><button onclick="window.print()">Imprimir / Guardar como PDF</button><button class="secondary" onclick="document.getElementById('plantilla').scrollIntoView({behavior:'smooth'})">Ir a las plantillas</button></div></section>
+
+<section class="step"><h2><span class="stepnum">1</span>Comprender la situación y delimitar el problema</h2>
+<p>No se empieza programando ni eligiendo herramientas. Primero se entiende qué ocurre, a quién afecta y qué resultado necesita la organización.</p>
+<table><tr><th>Elemento</th><th>Ejemplo: distribuidora</th><th>Cómo adaptarlo</th></tr>
+<tr><td>Organización</td><td>Empresa distribuidora.</td><td>Nombre o tipo de organización del caso.</td></tr>
+<tr><td>Situación actual</td><td>Registros comerciales dispersos dificultan conocer existencias, controlar compras, registrar ventas y producir informes.</td><td>Describir el proceso actual y el problema observable.</td></tr>
+<tr><td>Consecuencia</td><td>Errores de registro, información poco confiable y riesgo de vender sin existencias suficientes.</td><td>Explicar el impacto operativo, económico o de servicio.</td></tr>
+<tr><td>Necesidad</td><td>Integrar productos, inventario, proveedores, compras, ventas y reportes en una plataforma web.</td><td>Definir qué capacidad necesita la organización.</td></tr>
+<tr><td>Límite crítico</td><td>El sistema no debe confirmar ventas con existencias insuficientes.</td><td>Identificar reglas, restricciones o condiciones críticas.</td></tr></table>
+<label>Describe la situación problema de tu caso (4–6 líneas)</label><textarea placeholder="Describe el proceso actual, la dificultad y a quién afecta..."></textarea>
+<label>¿Qué información falta confirmar con usuarios o responsables?</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">2</span>Identificar usuarios e interesados</h2>
+<p>Un usuario interactúa con el producto; un interesado puede influir, aportar información o verse afectado por sus resultados.</p>
+<table><tr><th>Actor del ejemplo</th><th>Necesidad principal</th><th>Pregunta para descubrirla</th></tr>
+<tr><td>Administrador</td><td>Configurar y supervisar el sistema.</td><td>¿Qué permisos y datos administra?</td></tr>
+<tr><td>Encargado de inventario</td><td>Registrar productos y movimientos.</td><td>¿Qué movimientos realiza y cómo verifica cantidades?</td></tr>
+<tr><td>Responsable de compras</td><td>Gestionar proveedores y órdenes.</td><td>¿Cómo solicita, recibe y registra mercancía?</td></tr>
+<tr><td>Vendedor</td><td>Registrar ventas.</td><td>¿Qué información necesita para completar una venta?</td></tr>
+<tr><td>Gerencia</td><td>Consultar indicadores y reportes.</td><td>¿Qué decisiones toma con los informes?</td></tr></table>
+<label>Actores de tu caso, necesidades y validación</label><textarea placeholder="Actor / usuario o interesado / qué necesita lograr / cómo se validará..."></textarea>
+<label>¿A quién debe consultar el equipo?</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">3</span>Formular la visión y el objetivo del producto</h2>
+<table><tr><th>Componente</th><th>Ejemplo de la distribuidora</th></tr>
+<tr><td>Visión</td><td>Desarrollar una plataforma web que integre productos, inventario, proveedores, compras, ventas y reportes para reducir errores y ofrecer información confiable.</td></tr>
+<tr><td>Objetivo de negocio</td><td>Mejorar el control de las operaciones comerciales y evitar ventas sin existencias suficientes.</td></tr>
+<tr><td>Product Goal</td><td>Construir una plataforma comercial integrada, útil para gestionar las operaciones esenciales de la distribuidora.</td></tr></table>
+<div class="callout">Plantilla: “Desarrollar [tipo de producto/solución] para [usuarios principales], que permita [resultado o capacidad], con el fin de [beneficio esperado]”.</div>
+<label>Visión del producto de tu caso</label><textarea></textarea><label>Product Goal: ¿qué objetivo de largo plazo debe alcanzar?</label><textarea></textarea><label>¿Cómo sabrán los usuarios que aporta valor?</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">4</span>Traducir necesidades a funcionalidades e historias de usuario</h2>
+<p>Eviten escribir historias solo como tareas técnicas. Cada historia debe expresar quién necesita qué y para qué.</p>
+<table><tr><th>Necesidad</th><th>Historia de usuario</th><th>Valor</th></tr>
+<tr><td>Mantener catálogo</td><td>Como administrador, quiero registrar productos para mantener actualizado el catálogo.</td><td>Información consistente.</td></tr>
+<tr><td>Conocer disponibilidad</td><td>Como usuario, quiero consultar productos para conocer sus características y existencias.</td><td>Consulta confiable.</td></tr>
+<tr><td>Evitar ventas no disponibles</td><td>Como sistema, quiero validar existencias antes de confirmar una venta para impedir inventarios negativos.</td><td>Integridad del inventario.</td></tr></table>
+<h3>Criterios de aceptación: ejemplo con Dado / Cuando / Entonces</h3>
+<table><tr><th>Dado (contexto)</th><th>Cuando (acción)</th><th>Entonces (resultado)</th></tr>
+<tr><td>Hay 15 unidades disponibles.</td><td>El vendedor solicita 5.</td><td>La venta se confirma y quedan 10 unidades.</td></tr>
+<tr><td>Hay 0 unidades disponibles.</td><td>El vendedor solicita 1.</td><td>La venta se rechaza y el inventario no cambia.</td></tr>
+<tr><td>Dos vendedores intentan vender las últimas 5 unidades.</td><td>Ambos confirman simultáneamente.</td><td>El sistema impide descontar dos veces las mismas unidades.</td></tr></table>
+<label>Historia de usuario propia (ID, Como, Quiero, Para)</label><textarea></textarea><label>Reglas de negocio, dependencias y dudas</label><textarea></textarea><label>Escribe tres escenarios de aceptación</label><textarea></textarea><label>¿Qué casos inválidos, excepciones o límites deben probarse?</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">5</span>Construir y ordenar el Product Backlog</h2>
+<p>El Product Backlog contiene el trabajo conocido para mejorar el producto. Es evolutivo. El Product Owner responde por su gestión, con colaboración del equipo y los interesados.</p>
+<table><tr><th>ID</th><th>Elemento del ejemplo</th><th>Prioridad inicial</th><th>Razón</th></tr>
+<tr><td>HU01</td><td>Registrar productos</td><td>Alta</td><td>Base para consultar y relacionar movimientos.</td></tr>
+<tr><td>HU02</td><td>Consultar productos</td><td>Alta</td><td>Permite utilizar el catálogo.</td></tr>
+<tr><td>HU03</td><td>Registrar entradas</td><td>Alta</td><td>Actualiza existencias.</td></tr>
+<tr><td>HU08</td><td>Registrar ventas</td><td>Alta</td><td>Proceso central del negocio.</td></tr>
+<tr><td>HU09</td><td>Validar existencias antes de vender</td><td>Crítica</td><td>Protege la regla de negocio obligatoria.</td></tr>
+<tr><td>HU12</td><td>Alertar al llegar a cinco unidades</td><td>Por priorizar</td><td>Debe aclararse el umbral y comportamiento.</td></tr></table>
+<p class="note">El orden es una propuesta didáctica, no una regla universal. Justifiquen el orden por valor, riesgo, urgencia, dependencias y aprendizaje.</p>
+<label>Backlog de tu caso: historia, valor, prioridad, dependencias y riesgos</label><textarea></textarea><label>¿Qué elemento es más valioso o urgente? Justifica con evidencia</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">6</span>Refinar historias antes de seleccionarlas</h2>
+<p>El refinamiento es una actividad continua para aclarar y dividir elementos próximos a desarrollarse; no es un evento formal obligatorio con duración fija.</p>
+<ul><li>¿Describe una necesidad real y un usuario identificable?</li><li>¿Se entiende el resultado esperado?</li><li>¿Tiene criterios de aceptación verificables?</li><li>¿Se identificaron reglas de negocio y escenarios de error?</li><li>¿Se conocen dependencias y restricciones?</li><li>¿Puede completarse dentro de un Sprint razonable?</li><li>¿Qué dudas deben resolverse con el usuario?</li></ul>
+<label>Registra qué se aclaró, qué criterios se agregaron y qué dependencias existen</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">7</span>Planificar un Sprint</h2>
+<p>En Sprint Planning el equipo acuerda por qué el Sprint es valioso, qué elementos puede seleccionar y cómo realizará el trabajo. Los Developers seleccionan según su capacidad y elaboran el plan.</p>
+<table><tr><th>Elemento</th><th>Ejemplo: Sprint 1</th></tr><tr><td>Sprint Goal</td><td>Disponer de un catálogo funcional para registrar y consultar productos.</td></tr><tr><td>Historias</td><td>HU01 registrar productos y HU02 consultar productos.</td></tr><tr><td>Resultado</td><td>Incremento integrado para registrar productos válidos y consultarlos.</td></tr><tr><td>Pruebas</td><td>Registro válido, código duplicado, campo obligatorio vacío y búsqueda.</td></tr></table>
+<label>Número y fechas del Sprint</label><input placeholder="Sprint ___ / Desde ___ hasta ___"><label>Sprint Goal (¿por qué?)</label><textarea></textarea><label>Elementos seleccionados, capacidad, riesgos y dependencias</label><textarea></textarea><label>Tareas, colaboración y evidencias previstas</label><textarea></textarea>
+<div class="callout"><b>Sprint Backlog =</b> Sprint Goal + elementos seleccionados del Product Backlog + plan de trabajo de los Developers.</div></section>
+
+<section class="step"><h2><span class="stepnum">8</span>Realizar Daily Scrum y adaptar el plan</h2>
+<p>La Daily Scrum es una oportunidad diaria de 15 minutos para que los Developers inspeccionen el progreso hacia el Sprint Goal y adapten el plan. No debe convertirse en un reporte de desempeño individual.</p>
+<table><tr><th>Ejemplo</th><th>Avance</th><th>Siguiente paso</th><th>Impedimento / adaptación</th></tr><tr><td>Backend</td><td>Servicio de registro construido.</td><td>Validar código duplicado.</td><td>Acordar estructura de respuesta con frontend.</td></tr><tr><td>Frontend</td><td>Formulario diseñado.</td><td>Conectar con servicio.</td><td>Necesita datos de prueba.</td></tr><tr><td>Calidad e integración</td><td>Casos definidos.</td><td>Probar escenarios inválidos.</td><td>Requiere versión integrada.</td></tr></table>
+<label>Registra progreso, próximo paso, impedimento y adaptación acordada</label><textarea></textarea><label>¿Qué cambió en el plan y por qué?</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">9</span>Verificar la Definition of Done y preparar el incremento</h2>
+<p>El incremento debe ser utilizable y cumplir la Definition of Done. Una pantalla dibujada o código sin probar no demuestra por sí solo una funcionalidad terminada.</p>
+<ul><li>La solución está integrada con el producto.</li><li>Cumple los criterios de aceptación.</li><li>Se ejecutaron y registraron las pruebas.</li><li>Se verificaron las reglas de negocio.</li><li>No hay defectos conocidos que impidan su uso.</li><li>La documentación necesaria está actualizada.</li><li>Puede ejecutarse y demostrarse en el entorno acordado.</li></ul>
+<label>¿Qué evidencia demuestra que el incremento cumple la Definition of Done?</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">10</span>Realizar Sprint Review</h2>
+<p>El equipo demuestra el incremento a los interesados, recoge retroalimentación y conversa sobre cambios del producto y del entorno. El Product Owner considera la información y adapta el Product Backlog.</p>
+<table><tr><th>Ejemplo: Sprint Review 1</th><th>Resultado</th></tr><tr><td>Demostración</td><td>Registrar producto, consultar catálogo y rechazar código duplicado.</td></tr><tr><td>Retroalimentación</td><td>El usuario solicita filtrar productos por categoría.</td></tr><tr><td>Decisión</td><td>El Product Owner analiza el valor y ordena la necesidad en el Product Backlog.</td></tr></table>
+<label>Sprint / fecha / Goal / interesados presentes</label><textarea></textarea><label>Incremento demostrado, pruebas y resultados</label><textarea></textarea><label>Comentarios del usuario y decisión sobre el backlog</label><textarea></textarea><label>¿Qué aprendió el equipo?</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">11</span>Realizar Sprint Retrospective</h2>
+<p>El Scrum Team analiza cómo trabajó y acuerda mejoras para aumentar calidad y efectividad. La conversación debe basarse en hechos y evitar la búsqueda de culpables.</p>
+<table><tr><th>Hallazgo</th><th>Mejora acordada</th><th>Cómo comprobarla</th></tr><tr><td>Frontend y backend definieron estructuras diferentes.</td><td>Acordar contratos de API antes de construir la integración.</td><td>Contrato documentado y prueba de integración.</td></tr><tr><td>Las pruebas se dejaron para el final.</td><td>Ejecutar pruebas durante el desarrollo.</td><td>Evidencia de pruebas por funcionalidad.</td></tr></table>
+<label>¿Qué funcionó y qué dificultó el trabajo?</label><textarea></textarea><label>Acciones de mejora, responsables colaboradores, fecha y evidencia de éxito</label><textarea></textarea></section>
+
+<section class="step"><h2><span class="stepnum">12</span>Gestionar una nueva necesidad o cambio</h2>
+<p>En el ejemplo, la gerencia solicita una alerta cuando un producto llega a cinco unidades. El equipo no debe insertar automáticamente el cambio en el Sprint en curso. El Product Owner analiza y aclara el valor; el elemento se incorpora y ordena en el Product Backlog.</p>
+<ol><li>Registrar quién solicita el cambio y qué problema intenta resolver.</li><li>Aclarar el comportamiento esperado: ¿la alerta se activa exactamente en cinco unidades o cuando hay cinco o menos?</li><li>Redactar una historia de usuario y criterios de aceptación.</li><li>Identificar dependencias, riesgos y esfuerzo aproximado.</li><li>El Product Owner ordena el elemento en el Product Backlog.</li><li>En Sprint Planning, los Developers consideran su selección según capacidad y Sprint Goal.</li><li>Validar la funcionalidad mediante pruebas y Sprint Review.</li></ol>
+<label>Solicitud, necesidad, historia, criterios, dependencias, decisión y validación</label><textarea></textarea></section>
+
+<section class="panel" id="plantilla"><h2>Parte II. Plantilla maestra para adaptar a un caso específico</h2>
+<p>No copies las respuestas de la distribuidora: sustitúyelas por información sustentada en tu organización, usuarios y problema.</p>
+<label>Nombre del caso / proyecto</label><input placeholder="Nombre del proyecto"><label>Organización o contexto</label><textarea></textarea><label>Problema principal y usuarios</label><textarea></textarea><label>Solución o producto propuesto</label><textarea></textarea><label>Restricciones (tiempo, presupuesto, tecnología) y regla crítica</label><textarea></textarea>
+<h3>Trazabilidad del proyecto</h3><p class="note">Relaciona necesidad/problema, objetivo, historia de usuario, criterio de aceptación y Sprint/incremento.</p><textarea placeholder="Completa una fila por necesidad o historia..."></textarea>
+<h3>Plan de seis Sprints (referencia ajustable)</h3>
+<table><tr><th>Sprint</th><th>Sprint Goal</th><th>Historias / PBIs</th><th>Incremento esperado</th><th>Validación</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td></tr></table>
+<label>¿Qué decisiones del ejemplo no serían adecuadas para tu caso y por qué?</label><textarea></textarea><label>¿Qué necesidad tiene mayor prioridad y qué evidencia lo demuestra?</label><textarea></textarea><label>¿Cómo evitarán que el Product Backlog sea solo una lista de tareas técnicas?</label><textarea></textarea><label>¿Qué evidencia presentarán en cada Sprint Review?</label><textarea></textarea><label>¿Cómo verificarán que las mejoras de la Retrospective se apliquen?</label><textarea></textarea>
+<div class="actions"><button onclick="window.print()">Imprimir / Guardar respuestas como PDF</button><button class="secondary" onclick="document.querySelectorAll('textarea,input').forEach(x=>x.value='')">Limpiar respuestas</button></div></section>
+
+<section class="panel"><h2>Criterios de evaluación sugeridos</h2>
+<table><tr><th>Criterio</th><th>Peso</th><th>Evidencia</th></tr><tr><td>Comprensión y delimitación del caso</td><td>10 %</td><td>Problema, usuarios y restricciones descritos.</td></tr><tr><td>Visión y Product Goal</td><td>10 %</td><td>Orientación al valor y al resultado del producto.</td></tr><tr><td>Historias y criterios de aceptación</td><td>20 %</td><td>Necesidades desde el usuario y pruebas verificables.</td></tr><tr><td>Product Backlog y priorización</td><td>15 %</td><td>Orden justificado, dependencias y refinamiento.</td></tr><tr><td>Sprint Planning y Daily Scrum</td><td>15 %</td><td>Objetivo, plan y adaptaciones coherentes.</td></tr><tr><td>Review e incremento</td><td>15 %</td><td>Demostración y retroalimentación documentada.</td></tr><tr><td>Retrospective y mejora</td><td>10 %</td><td>Acciones concretas y verificables.</td></tr><tr><td>Trazabilidad y sustentación</td><td>5 %</td><td>Coherencia de principio a fin.</td></tr><tr><th>Total</th><th>100 %</th><th></th></tr></table></section>
+<footer>Guía aplicada · Gestión de Proyectos de Software · Material académico</footer>
+</main></body></html>
